@@ -27,7 +27,7 @@ No root, no Shizuku, no Gradle, no third-party dependencies.
 ## Build & install
 
 ```bash
-cd cutout_bar
+cd cutout-bar
 ./build.sh          # -> build/cutoutbar.apk (signed debug APK)
 adb install -r build/cutoutbar.apk
 ```
