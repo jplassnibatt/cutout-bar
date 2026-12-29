@@ -23,9 +23,10 @@ jobs:
       - name: Set up Android SDK
         run: |
           mkdir -p $HOME/Android/Sdk/cmdline-tools
-          cd $HOME/Android/Sdk
+          cd $HOME/Android/Sdk/cmdline-tools
           wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
-          unzip -q cmdline-tools.zip -d cmdline-tools/latest
+          unzip -q cmdline-tools.zip
+          mv cmdline-tools latest
           rm cmdline-tools.zip
           yes | $HOME/Android/Sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=$HOME/Android/Sdk "platforms;android-36" "build-tools;36.0.0" "platform-tools"
           echo "ANDROID_HOME=$HOME/Android/Sdk" >> $GITHUB_ENV
@@ -38,7 +39,7 @@ jobs:
         working-directory: cutout-bar
         run: ./build.sh
 
-      - name: Create GitHub Release asset
+      - name: Upload APK to release
         uses: softprops/action-gh-release@v2
         with:
           files: cutout-bar/build/cutoutbar.apk
