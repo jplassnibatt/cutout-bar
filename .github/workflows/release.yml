@@ -36,12 +36,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y zip
 
       - name: Build signed APK
-        working-directory: cutout-bar
         run: ./build.sh
 
       - name: Upload APK to release
         uses: softprops/action-gh-release@v2
         with:
-          files: cutout-bar/build/cutoutbar.apk
+          files: build/cutoutbar.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
