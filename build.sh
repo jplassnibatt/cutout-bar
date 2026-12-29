@@ -27,4 +27,5 @@ KS="$HOME/.android/cutoutbar-debug.keystore"
 [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -alias debug -storepass android -keypass android -dname "CN=Cutout Bar Debug" -keyalg RSA -keysize 2048 -validity 10000
 "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android --out build/cutoutbar.apk build/aligned.apk
 "$BT/apksigner" verify build/cutoutbar.apk
-echo "built build/cutoutbar.apk"
+cp build/cutoutbar.apk "build/cutoutbar-${VERSION_NAME}.apk"
+echo "built build/cutoutbar-${VERSION_NAME}.apk"
