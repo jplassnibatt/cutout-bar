@@ -1,9 +1,8 @@
 name: Release
 
 on:
-  push:
-    tags:
-      - 'v*'
+  release:
+    types: [created]
 
 permissions:
   contents: write
@@ -39,10 +38,9 @@ jobs:
         working-directory: cutout-bar
         run: ./build.sh
 
-      - name: Create GitHub Release
+      - name: Create GitHub Release asset
         uses: softprops/action-gh-release@v2
         with:
           files: cutout-bar/build/cutoutbar.apk
-          tag_name: ${{ github.ref_name }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
