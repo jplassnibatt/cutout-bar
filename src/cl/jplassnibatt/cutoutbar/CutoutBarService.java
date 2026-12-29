@@ -11,6 +11,7 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.PixelFormat;
 import android.hardware.display.DisplayManager;
+import android.os.Build;
 import android.os.IBinder;
 import android.provider.Settings;
 import android.view.Display;
@@ -163,7 +164,11 @@ public class CutoutBarService extends Service {
         // The status bar window is above this one and still handles touches in its area.
         lp.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                 | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
-                | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS;
+                | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+                | WindowManager.LayoutParams.FLAG_DIM_BEHIND;
+        // Dimming-window appearance (default 0 = light icons); tiny dim so the
+        // system adopts our appearance and keeps status-bar icons visible on black.
+        lp.dimAmount = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM ? 0f : 0.000001f;
         lp.format = PixelFormat.OPAQUE;
         lp.gravity = Gravity.TOP | Gravity.START;
         lp.x = bar.left;
