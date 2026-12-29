@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cutout Bar</string>
+    <string name="title">Cutout Bar</string>
+    <string name="subtitle">Black bar over the camera cutout. Top only, no root.</string>
+    <string name="status_label">Status</string>
+    <string name="status_on">Bar is on</string>
+    <string name="status_off">Bar is off</string>
+    <string name="status_no_permission">Overlay permission needed</string>
+    <string name="button_on">Turn on bar</string>
+    <string name="button_off">Turn off bar</string>
+    <string name="grant_permission">Grant overlay permission</string>
+    <string name="notif_channel">Cutout bar</string>
+    <string name="notif_title">Cutout Bar</string>
+    <string name="notif_text">Bar is covering the cutout</string>
+    <string name="notif_turn_off">Turn off</string>
+</resources>
