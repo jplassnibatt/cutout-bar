@@ -30,11 +30,13 @@ public class CutoutBarService extends Service {
     public static final String PREFS = "cutout_bar";
     public static final String PREF_ENABLED = "enabled";
     public static final String ACTION_STOP = "cl.jplassnibatt.cutoutbar.STOP";
+    public static final String PREF_BAR_HEIGHT_DP = "bar_height_dp";
+    public static final int BAR_HEIGHT_MIN_DP = 16;
+    public static final int BAR_HEIGHT_MAX_DP = 160;
 
     private static final String CHANNEL_ID = "cutout_bar";
     private static final int NOTIFICATION_ID = 1;
     private static final int BLACK = 0xFF000000;
-    private static final int BAR_THICKNESS_PX = 128;
 
     private WindowManager windowManager;
     private View barView;
@@ -116,7 +118,7 @@ public class CutoutBarService extends Service {
     }
 
     /** Full-width strip on the edge that holds the cutout, or a top strip from the status bar inset. */
-    static Rect barRect(WindowMetrics metrics) {
+    static Rect barRect(WindowMetrics metrics, int heightDp, float density) {
         Rect display = metrics.getBounds();
         WindowInsets insets = metrics.getWindowInsets();
         if (insets == null) return null;
@@ -129,22 +131,30 @@ public class CutoutBarService extends Service {
             top = insets.getInsets(WindowInsets.Type.statusBars()).top;
         }
         if (top > 0) {
-            int t = Math.min(top, BAR_THICKNESS_PX);
+            int t = thickness(display, top, true, heightDp, density);
             return new Rect(0, 0, display.width(), t);
         }
         if (left > 0) {
-            int t = Math.min(left, BAR_THICKNESS_PX);
+            int t = thickness(display, left, false, heightDp, density);
             return new Rect(0, 0, t, display.height());
         }
         if (right > 0) {
-            int t = Math.min(right, BAR_THICKNESS_PX);
+            int t = thickness(display, right, false, heightDp, density);
             return new Rect(display.width() - t, 0, display.width(), display.height());
         }
         if (bottom > 0) {
-            int t = Math.min(bottom, BAR_THICKNESS_PX);
+            int t = thickness(display, bottom, true, heightDp, density);
             return new Rect(0, display.height() - t, display.width(), display.height());
         }
         return null;
+    }
+
+    private static int thickness(Rect display, int inset, boolean topBottom, int heightDp, float density) {
+        int max = (topBottom ? display.height() : display.width()) / 3;
+        if (heightDp > 0) {
+            return Math.max(1, Math.min(Math.round(heightDp * density), max));
+        }
+        return Math.min(inset, max);
     }
 
     private void updateBar() {
@@ -153,7 +163,9 @@ public class CutoutBarService extends Service {
             return;
         }
         removeBar();
-        Rect bar = barRect(windowManager.getMaximumWindowMetrics());
+        Rect bar = barRect(windowManager.getMaximumWindowMetrics(),
+                prefs().getInt(PREF_BAR_HEIGHT_DP, 0),
+                getResources().getDisplayMetrics().density);
         if (bar == null || bar.isEmpty()) {
             return;
         }

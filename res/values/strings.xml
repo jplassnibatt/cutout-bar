@@ -9,6 +9,8 @@
     <string name="status_no_permission">Overlay permission needed</string>
     <string name="button_on">Turn on bar</string>
     <string name="button_off">Turn off bar</string>
+    <string name="bar_height_label">Bar height</string>
+    <string name="bar_height_dp_suffix">dp</string>
     <string name="grant_permission">Grant overlay permission</string>
     <string name="notif_channel">Cutout bar</string>
     <string name="notif_title">Cutout Bar</string>
