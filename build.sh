@@ -9,9 +9,11 @@ rm -rf build && mkdir -p build/gen build/classes build/dex
 
 # --- version from git tag (auto) ---
 if git describe --tags --abbrev=0 >/dev/null 2>&1; then
-  VERSION_NAME=$(git describe --tags --abbrev=0 | sed 's/^v//')
+  RELEASE_TAG=$(git describe --tags --abbrev=0)        # v1.0 (kept for filename)
+  VERSION_NAME=$(git describe --tags --abbrev=0 | sed 's/^v//')  # 1.0 (manifest only)
   VERSION_CODE=$(git rev-list --count HEAD)
 else
+  RELEASE_TAG=v1.0
   VERSION_NAME=1.0
   VERSION_CODE=1
 fi
@@ -27,5 +29,5 @@ KS="$HOME/.android/cutoutbar-debug.keystore"
 [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -alias debug -storepass android -keypass android -dname "CN=Cutout Bar Debug" -keyalg RSA -keysize 2048 -validity 10000
 "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android --out build/cutoutbar.apk build/aligned.apk
 "$BT/apksigner" verify build/cutoutbar.apk
-cp build/cutoutbar.apk "build/cutoutbar-${VERSION_NAME}.apk"
+cp build/cutoutbar.apk "build/cutoutbar-${RELEASE_TAG}.apk"
 echo "built build/cutoutbar-${VERSION_NAME}.apk"
