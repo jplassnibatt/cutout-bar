@@ -1,11 +1,9 @@
 package cl.jplassnibatt.cutoutbar;
 
-import android.Manifest;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -21,13 +19,13 @@ import android.widget.TextView;
 
 public class MainActivity extends Activity {
 
-    private static final int REQ_NOTIFICATIONS = 1;
 
     private Button toggleButton;
     private Button grantButton;
     private TextView statusText;
     private SeekBar heightSeek;
     private EditText heightInput;
+    private TextView versionText;
     private SharedPreferences prefs;
 
     @Override
@@ -38,6 +36,7 @@ public class MainActivity extends Activity {
         toggleButton = findViewById(R.id.toggleButton);
         grantButton = findViewById(R.id.grantButton);
         statusText = findViewById(R.id.statusText);
+        versionText = findViewById(R.id.versionText);
         heightSeek = findViewById(R.id.heightSeek);
         heightInput = findViewById(R.id.heightInput);
         toggleButton.setOnClickListener(v -> onToggle());
@@ -147,6 +146,15 @@ public class MainActivity extends Activity {
         }
         toggleButton.setText(enabled ? R.string.button_off : R.string.button_on);
         grantButton.setVisibility(allowed ? View.GONE : View.VISIBLE);
+        versionText.setText(getString(R.string.version_label, readVersionName()));
+    }
+
+    private String readVersionName() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            return getString(R.string.version_unknown);
+        }
     }
 
     private void onToggle() {
@@ -159,13 +167,6 @@ public class MainActivity extends Activity {
             stopService(new Intent(this, CutoutBarService.class));
         } else {
             prefs.edit().putBoolean(CutoutBarService.PREF_ENABLED, true).apply();
-            if (Build.VERSION.SDK_INT >= 33
-                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                    != PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(
-                        new String[] {Manifest.permission.POST_NOTIFICATIONS},
-                        REQ_NOTIFICATIONS);
-            }
             startForegroundService(new Intent(this, CutoutBarService.class));
         }
         refresh();

@@ -4,6 +4,8 @@
     <string name="title">Cutout Bar</string>
     <string name="subtitle">Black bar over the camera cutout. Top only, no root.</string>
     <string name="status_label">Status</string>
+    <string name="version_label">Version %s</string>
+    <string name="version_unknown">?</string>
     <string name="status_on">Bar is on</string>
     <string name="status_off">Bar is off</string>
     <string name="status_no_permission">Overlay permission needed</string>
